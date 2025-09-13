@@ -1,0 +1,23 @@
+import random
+import time
+def getRandomDate(starDate , endDate):
+    print("Printing random date between",starDate,endDate)
+    randomgen=random.random()
+    dateFormat="%m/%d/%Y"
+    starttime=time.mktime(time.strptime(starDate, dateFormat))
+    endtime=time.mktime(time.strptime(endDate, dateFormat))
+    randomTime =starttime+ randomgen*(endtime-starttime)
+    randomDate=time.strftime(dateFormat,time.localtime(randomTime))
+    return randomDate
+print("Random Date = " , getRandomDate("1/1/2024" ,'12/12/2025'))
+def hotel(night):
+    return 140*night
+def plane(city):
+    if city=="dhaka":
+        return 345
+    elif city == "khulna":
+        return 125
+def trip(city,days,money):
+    return hotel(night) + plane(city)
+print("Cost of plane ride: ",plane("dhaka"))
+print("Cost of plane ride: ",hotel(4))
